@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dante Predictions | Daily Football Tips & VIP Jackpots</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://paystack.co"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="border-b border-slate-800 bg-slate-900/80 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span class="bg-emerald-500 text-slate-950 font-black px-2 py-1 rounded text-sm">DP</span>
+        <h1 class="text-xl font-bold tracking-tight">Dante <span class="text-emerald-400">Predictions</span></h1>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="toggleModal('loginModal')" class="text-sm text-slate-300 hover:text-white px-3 py-1.5 border border-slate-700 rounded-lg">Admin Login</button>
+        <a href="#pricing" class="text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-1.5 rounded-lg">Go VIP</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="max-w-5xl mx-auto px-4 py-10 text-center">
+    <span class="text-xs uppercase tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full">Daily Football Analysis & Jackpots</span>
+    <h2 class="text-3xl md:text-5xl font-extrabold mt-4">High-Confidence Daily Football Picks</h2>
+    <p class="text-slate-400 mt-3 max-w-xl mx-auto">Free daily tips updated every morning. Upgrade to VIP for higher daily odds and SportPesa Jackpot coverage.</p>
+    
+    <!-- Subscriber Check Bar -->
+    <div class="mt-6 max-w-md mx-auto flex gap-2">
+      <input id="checkEmailInput" type="email" placeholder="Enter subscribed email to unlock VIP..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+      <button onclick="checkSubscription()" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-lg text-sm font-semibold">Unlock</button>
+    </div>
+    <p id="subStatusBanner" class="text-xs text-emerald-400 mt-2 hidden"></p>
+  </header>
+
+  <!-- Admin Panel (Hidden until logged in) -->
+  <section id="adminPanel" class="hidden max-w-5xl mx-auto px-4 mb-10">
+    <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-bold text-emerald-400">Admin Dashboard — Post New Prediction</h3>
+        <button onclick="adminLogout()" class="text-xs text-rose-400 hover:underline">Log Out</button>
+      </div>
+      <form onsubmit="postPrediction(event)" class="grid grid-cols-1 md:grid-cols-5 gap-3">
+        <input id="matchTitle" required placeholder="Match (e.g. Arsenal vs Chelsea)" class="md:col-span-2 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <input id="matchPick" required placeholder="Pick (e.g. Home Win / Over 2.5)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <input id="matchOdds" required type="number" step="0.01" placeholder="Odds (e.g. 1.85)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <select id="matchTier" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <option value="free">Free Daily</option>
+          <option value="basic">Basic (3 Odds)</option>
+          <option value="pro">Pro (5 Odds)</option>
+          <option value="premium">Premium (10 Odds + JP)</option>
+        </select>
+        <button type="submit" class="md:col-span-5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2 rounded-lg text-sm">Publish Game</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Predictions Feed -->
+  <main class="max-w-5xl mx-auto px-4 space-y-8">
+    <!-- Free Games -->
+    <div>
+      <h3 class="text-xl font-bold mb-3 flex items-center gap-2">⚽ Today's Free Games</h3>
+      <div id="freeList" class="grid gap-3"></div>
+    </div>
+
+    <!-- VIP Games -->
+    <div>
+      <h3 class="text-xl font-bold mb-3 flex items-center gap-2">🔒 VIP & Jackpot Picks</h3>
+      <div id="vipList" class="grid gap-3"></div>
+    </div>
+  </main>
+
+  <!-- Pricing Packages -->
+  <section id="pricing" class="max-w-5xl mx-auto px-4 py-14">
+    <h3 class="text-2xl font-bold text-center mb-2">Choose Your VIP Package</h3>
+    <p class="text-center text-slate-400 text-sm mb-8">Automated M-Pesa & Card billing. Instant access for the exact subscribed days.</p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Basic -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <h4 class="text-lg font-bold">Basic Plan</h4>
+          <p class="text-3xl font-extrabold mt-2">200 KSH <span class="text-sm font-normal text-slate-400">/ week</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>✓ 3 Sure Odds Daily</li>
+            <li>✓ Runs for exact 7 days</li>
+            <li>✓ Instant automated activation</li>
+          </ul>
+        </div>
+        <button onclick="startPayment('basic', 200, 7)" class="mt-6 w-full bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-bold py-2.5 rounded-xl transition">Subscribe Basic</button>
+      </div>
+
+      <!-- Pro -->
+      <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs bg-emerald-500 text-slate-950 font-bold px-2 py-0.5 rounded uppercase">Most Popular</span>
+          <h4 class="text-lg font-bold mt-2">Pro Package</h4>
+          <p class="text-3xl font-extrabold mt-2">500 KSH <span class="text-sm font-normal text-slate-400">/ week</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>✓ 5 Sure Odds Daily</li>
+            <li>✓ Includes Basic 3 Odds</li>
+            <li>✓ Runs for exact 7 days</li>
+          </ul>
+        </div>
+        <button onclick="startPayment('pro', 500, 7)" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-xl transition">Subscribe Pro</button>
+      </div>
+
+      <!-- Premium -->
+      <div class="bg-slate-900 border border-amber-500/50 rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="text-xs bg-amber-500/20 text-amber-400 font-bold px-2 py-0.5 rounded uppercase">All Access</span>
+          <h4 class="text-lg font-bold mt-2">Premium Package</h4>
+          <p class="text-3xl font-extrabold mt-2">3,000 KSH <span class="text-sm font-normal text-slate-400">/ month</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>✓ 10 Sure Odds Daily</li>
+            <li>✓ Full SportPesa Jackpot Tips</li>
+            <li>✓ Runs for exact 30 days</li>
+          </ul>
+        </div>
+        <button onclick="startPayment('premium', 3000, 30)" class="mt-6 w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl transition">Subscribe Premium</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Responsible Gaming Disclaimer -->
+  <footer class="border-t border-slate-800 py-8 text-center text-xs text-slate-500 px-4">
+    <p>Dante Predictions provides sports analysis for informational purposes only. No outcome in sports is guaranteed. Please bet responsibly (18+).</p>
+  </footer>
+
+  <!-- Admin Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 max-w-sm w-full">
+      <h3 class="text-lg font-bold mb-4">Admin Login</h3>
+      <form onsubmit="adminLogin(event)" class="space-y-3">
+        <input id="adminEmail" type="email" required placeholder="Admin Email" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <input id="adminPassword" type="password" required placeholder="Password" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="toggleModal('loginModal')" class="px-3 py-1.5 text-sm text-slate-400">Cancel</button>
+          <button type="submit" class="bg-emerald-500 text-slate-950 font-bold px-4 py-1.5 rounded-lg text-sm">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 1. REPLACE THESE WITH YOUR REAL KEYS FROM SUPABASE & PAYSTACK
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const PAYSTACK_PUBLIC_KEY = 'YOUR_PAYSTACK_PUBLIC_KEY';
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let activePlan = null;
+    let isAdmin = false;
+
+    const tierRank = { free: 0, basic: 1, pro: 2, premium: 3 };
+
+    function toggleModal(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    async function adminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value;
+      const password = document.getElementById('adminPassword').value;
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return alert('Login failed: ' + error.message);
+      isAdmin = true;
+      toggleModal('loginModal');
+      document.getElementById('adminPanel').classList.remove('hidden');
+      loadPredictions();
+    }
+
+    async function adminLogout() {
+      await db.auth.signOut();
+      isAdmin = false;
+      document.getElementById('adminPanel').classList.add('hidden');
+      loadPredictions();
+    }
+
+    async function postPrediction(e) {
+      e.preventDefault();
